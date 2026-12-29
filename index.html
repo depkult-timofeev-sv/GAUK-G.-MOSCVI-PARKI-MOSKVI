@@ -84,7 +84,7 @@
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
         }
 
-        /* ========== СНЕЖИНКИ (ПОД КОНТЕНТОМ) ========== */
+        /* ========== СНЕЖИНКИ (ТОЛЬКО ДЕСКТОП, ПОД КОНТЕНТОМ) ========== */
         .snow {
             position: fixed;
             inset: 0;
@@ -96,10 +96,9 @@
         .flake {
             position: absolute;
             top: -10vh;
-            color: rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.14);
             user-select: none;
             animation: fall linear infinite;
-            text-shadow: 0 0 6px rgba(200, 225, 255, 0.25);
         }
 
         @keyframes fall {
@@ -379,6 +378,10 @@
 
         /* ========== МОБИЛЬНАЯ ВЕРСИЯ БЕЗ СКРОЛЛА ========== */
         @media (max-width: 740px) {
+            .snow {
+                display: none;
+            }
+
             .page {
                 padding: 12px 14px 12px;
                 gap: 10px;
@@ -482,15 +485,6 @@
             .bottomline {
                 display: none;
             }
-
-            .flake:nth-child(n+6) {
-                display: none;
-            }
-
-            .flake {
-                font-size: 1.3rem !important;
-                color: rgba(255, 255, 255, 0.12);
-            }
         }
 
         /* Ландшафтные телефоны / низкие экраны */
@@ -513,7 +507,7 @@
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
 
-    <!-- Снежинки (под контентом) -->
+    <!-- Снежинки (только десктоп, под контентом) -->
     <div class="snow" aria-hidden="true">
         <span class="flake" style="left: 4%;  font-size: 2rem; animation-duration: 22s; animation-delay: 0s;">❄</span>
         <span class="flake" style="left: 16%; font-size: 1.3rem; animation-duration: 28s; animation-delay: 4s;">❄</span>
