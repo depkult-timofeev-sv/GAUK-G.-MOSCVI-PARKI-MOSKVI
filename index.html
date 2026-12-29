@@ -14,23 +14,22 @@
 
         html, body {
             width: 100%;
-            min-height: 100%;
+            height: 100%;
         }
 
         body {
             font-family: 'Inter', 'Segoe UI', 'PT Sans', Roboto, system-ui, -apple-system, sans-serif;
             background: #06101a;
             color: #eef4f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ========== ЗИМНИЙ ФОН ========== */
+        /* ========== ФОН ========== */
         .bg {
             position: fixed;
             inset: 0;
@@ -87,6 +86,32 @@
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
         }
 
+        /* Гирлянда сверху */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            z-index: 4;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(212, 175, 55, 0.7) 15%,
+                rgba(255, 240, 180, 0.9) 30%,
+                rgba(212, 175, 55, 0.7) 45%,
+                rgba(120, 180, 255, 0.8) 60%,
+                rgba(212, 175, 55, 0.7) 75%,
+                rgba(255, 240, 180, 0.9) 88%,
+                transparent 100%);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.55);
+            animation: garlandPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes garlandPulse {
+            0%, 100% { opacity: 0.75; }
+            50%      { opacity: 1; }
+        }
+
         /* Снежинки */
         .snow {
             position: fixed;
@@ -112,76 +137,139 @@
             100% { transform: translateY(110vh) translateX(48px) rotate(360deg); opacity: 0; }
         }
 
-        /* ========== КОНТЕЙНЕР ========== */
+        /* ========== ОСНОВНАЯ СЕТКА НА ВЕСЬ ЭКРАН ========== */
         .page {
             position: relative;
             z-index: 5;
             width: 100%;
-            max-width: 1240px;
-            padding: 36px 32px 44px;
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
+            min-height: 100vh;
+            padding: 22px 48px 36px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 20px;
+            max-width: 1440px;
+            margin: 0 auto;
         }
 
-        /* ========== ЧАСЫ (КОМПАКТНО) ========== */
-        .clock-bar {
+        /* ========== ВЕРХНЯЯ СТРОКА ========== */
+        .topline {
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .topline-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c9a96e;
+            font-weight: 600;
+        }
+
+        .topline-left .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #e6c977;
+            box-shadow: 0 0 10px rgba(230, 201, 119, 0.8);
+            animation: blink 2.4s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50%      { opacity: 1; }
         }
 
         .clock {
-            text-align: right;
-            padding: 10px 18px;
-            background: rgba(8, 22, 38, 0.6);
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            padding: 10px 20px;
+            background: rgba(8, 22, 38, 0.55);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 14px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 999px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
         }
 
         .clock .date {
-            font-size: 12px;
+            font-size: 13px;
             color: #9db6cc;
             letter-spacing: 0.04em;
             white-space: nowrap;
         }
 
+        .clock .sep {
+            width: 1px;
+            height: 16px;
+            background: rgba(212, 175, 55, 0.3);
+            align-self: center;
+        }
+
         .clock .time {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
             color: #f2dc9b;
             letter-spacing: 0.06em;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 18px rgba(242, 220, 155, 0.4);
-            line-height: 1.2;
+            text-shadow: 0 0 16px rgba(242, 220, 155, 0.4);
+            line-height: 1;
         }
 
-        /* ========== ГЕРОЙ-БЛОК ========== */
+        /* ========== ЦЕНТРАЛЬНАЯ ЧАСТЬ ========== */
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            padding: 10px 0;
+        }
+
         .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
             text-align: center;
-            padding: 0 12px;
+        }
+
+        .hero .tree {
+            font-size: 34px;
+            line-height: 1;
+            filter: drop-shadow(0 0 18px rgba(120, 200, 140, 0.5));
+            animation: treeSway 5s ease-in-out infinite;
+        }
+
+        @keyframes treeSway {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            50%      { transform: rotate(3deg) scale(1.06); }
         }
 
         .hero h1 {
-            font-size: clamp(1.5rem, 3vw, 2.35rem);
+            font-size: clamp(1.5rem, 2.9vw, 2.5rem);
             font-weight: 700;
-            line-height: 1.28;
+            line-height: 1.25;
             letter-spacing: 0.005em;
             background: linear-gradient(180deg, #ffffff 10%, #f2dc9b 70%, #c9a96e 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            max-width: 900px;
-            margin: 0 auto;
+            max-width: 980px;
         }
 
         /* ========== КАРТОЧКИ ========== */
         .cards {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
+            gap: 28px;
+            width: 100%;
+            max-width: 1080px;
         }
 
         .card {
@@ -189,20 +277,20 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 260px;
-            padding: 30px 32px;
-            border-radius: 22px;
+            min-height: 250px;
+            padding: 32px 34px;
+            border-radius: 24px;
             text-decoration: none;
             color: #eef4f8;
             overflow: hidden;
             background:
                 radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.14), transparent 42%),
-                linear-gradient(160deg, rgba(14, 38, 62, 0.88), rgba(6, 18, 30, 0.95));
+                linear-gradient(160deg, rgba(14, 38, 62, 0.9), rgba(6, 18, 30, 0.96));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(212, 175, 55, 0.24);
             box-shadow:
-                0 18px 44px rgba(0, 0, 0, 0.5),
+                0 20px 48px rgba(0, 0, 0, 0.5),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
             transition:
                 transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -224,8 +312,8 @@
             transform: translateY(-6px);
             border-color: rgba(242, 220, 155, 0.7);
             box-shadow:
-                0 26px 56px rgba(0, 0, 0, 0.62),
-                0 0 42px rgba(212, 175, 55, 0.16);
+                0 28px 60px rgba(0, 0, 0, 0.62),
+                0 0 44px rgba(212, 175, 55, 0.16);
         }
 
         .card:hover::before {
@@ -250,8 +338,8 @@
         }
 
         .card-icon {
-            width: 50px;
-            height: 50px;
+            width: 52px;
+            height: 52px;
             border-radius: 14px;
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.38);
@@ -264,7 +352,7 @@
         .card:hover .card-icon {
             transform: scale(1.08) rotate(8deg);
             background: rgba(212, 175, 55, 0.2);
-            box-shadow: 0 0 26px rgba(212, 175, 55, 0.38);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.4);
         }
 
         .card-icon svg {
@@ -275,11 +363,11 @@
         .card-body {
             position: relative;
             z-index: 1;
-            margin-top: 28px;
+            margin-top: 26px;
         }
 
         .card h2 {
-            font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+            font-size: clamp(1.15rem, 1.8vw, 1.5rem);
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: 0.01em;
@@ -288,7 +376,7 @@
         }
 
         .card-desc {
-            font-size: clamp(0.85rem, 1.1vw, 0.96rem);
+            font-size: clamp(0.85rem, 1.05vw, 0.96rem);
             line-height: 1.55;
             color: #9ab4cc;
             max-width: 96%;
@@ -322,39 +410,64 @@
             transform: translateX(2px);
         }
 
+        /* ========== НИЖНЯЯ ДЕКОРАТИВНАЯ ЛИНИЯ ========== */
+        .bottomline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            color: #6f8f80;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .bottomline .line {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+        }
+
         /* ========== АДАПТИВНОСТЬ ========== */
         @media (max-width: 920px) {
-            .page { padding: 28px 22px 36px; gap: 26px; }
+            .page { padding: 18px 24px 28px; gap: 16px; }
             .cards { gap: 18px; }
-            .card { min-height: 230px; padding: 26px; }
+            .card { min-height: 220px; padding: 26px; }
+            .center { gap: 28px; }
         }
 
         @media (max-width: 740px) {
             .cards { grid-template-columns: 1fr; }
-            .clock .time { font-size: 20px; }
+            .topline { flex-wrap: wrap; }
+            .clock .time { font-size: 18px; }
         }
 
         @media (max-width: 520px) {
-            .page { padding: 18px 14px 28px; gap: 20px; }
-            .clock-bar { justify-content: flex-start; }
-            .clock { text-align: left; padding: 8px 14px; }
+            .page { padding: 14px 14px 22px; gap: 14px; }
+            .topline { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .clock { padding: 8px 14px; gap: 10px; }
             .clock .date { font-size: 11px; }
-            .clock .time { font-size: 18px; }
-            .hero h1 { font-size: 1.3rem; }
-            .card { min-height: 200px; padding: 22px; border-radius: 18px; }
+            .clock .time { font-size: 17px; }
+            .hero .tree { font-size: 26px; }
+            .hero h1 { font-size: 1.25rem; }
+            .card { min-height: 190px; padding: 22px; border-radius: 18px; }
             .card-icon { width: 42px; height: 42px; border-radius: 12px; }
             .card-icon svg { width: 20px; height: 20px; }
-            .card-body { margin-top: 22px; }
+            .card-body { margin-top: 20px; }
             .card h2 { font-size: 1.08rem; }
             .card-desc { font-size: 0.82rem; max-width: 100%; }
             .flake { font-size: 2rem !important; }
+            .bottomline .line { width: 60px; }
         }
 
-        @media (max-height: 640px) {
-            .page { padding-top: 20px; padding-bottom: 24px; gap: 20px; }
+        @media (max-height: 700px) {
+            .page { padding-top: 14px; padding-bottom: 18px; gap: 12px; }
+            .center { gap: 22px; }
             .card { min-height: 190px; padding: 22px 26px; }
-            .card-body { margin-top: 18px; }
-            .hero h1 { font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
+            .card-body { margin-top: 16px; }
+            .hero h1 { font-size: clamp(1.2rem, 2.3vw, 1.8rem); }
+            .hero .tree { font-size: 26px; }
         }
     </style>
 </head>
@@ -365,6 +478,9 @@
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
+
+    <!-- Гирлянда -->
+    <div class="garland" aria-hidden="true"></div>
 
     <!-- Снежинки -->
     <div class="snow" aria-hidden="true">
@@ -383,72 +499,84 @@
     <!-- Контент -->
     <div class="page">
 
-        <!-- Часы -->
-        <div class="clock-bar">
+        <!-- Верхняя строка -->
+        <div class="topline">
+            <div class="topline-left">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Зимний сезон · 2026</span>
+            </div>
             <div class="clock">
-                <div class="date" id="date">—</div>
-                <div class="time" id="time">—:—:—</div>
+                <span class="date" id="date">—</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span class="time" id="time">—:—:—</span>
             </div>
         </div>
 
-        <!-- Герой -->
-        <section class="hero">
-            <h1>Государственное автономное учреждение культуры города Москвы «Парки Москвы»</h1>
-        </section>
+        <!-- Центр -->
+        <div class="center">
+            <section class="hero">
+                <div class="tree" aria-hidden="true">🎄</div>
+                <h1>Государственное автономное учреждение культуры города Москвы «Парки Москвы»</h1>
+            </section>
 
-        <!-- Карточки -->
-        <section class="cards">
-
-            <a class="card" href="https://depkult-timofeev-sv.github.io/maps-hub/" target="_blank" rel="noopener noreferrer">
-                <div class="card-top">
-                    <span class="card-num">01</span>
-                    <div class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#e6c977" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
-                            <line x1="8" y1="2" x2="8" y2="18"/>
-                            <line x1="16" y1="6" x2="16" y2="22"/>
-                        </svg>
+            <section class="cards">
+                <a class="card" href="https://depkult-timofeev-sv.github.io/maps-hub/" target="_blank" rel="noopener noreferrer">
+                    <div class="card-top">
+                        <span class="card-num">01</span>
+                        <div class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e6c977" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                                <line x1="8" y1="2" x2="8" y2="18"/>
+                                <line x1="16" y1="6" x2="16" y2="22"/>
+                            </svg>
+                        </div>
                     </div>
-                </div>
-                <div class="card-body">
-                    <h2>Карты имущества</h2>
-                    <p class="card-desc">Реестр объектов учреждения с пространственной привязкой на интерактивных картах.</p>
-                    <span class="card-arrow">
-                        Перейти в раздел
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                            <polyline points="12 5 19 12 12 19"/>
-                        </svg>
-                    </span>
-                </div>
-            </a>
-
-            <a class="card" href="https://depkult-timofeev-sv.github.io/Portal_Nash_gorod/" target="_blank" rel="noopener noreferrer">
-                <div class="card-top">
-                    <span class="card-num">02</span>
-                    <div class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#e6c977" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 3v18h18"/>
-                            <rect x="7" y="12" width="3" height="6" fill="rgba(230,201,119,0.25)"/>
-                            <rect x="12" y="8" width="3" height="10" fill="rgba(230,201,119,0.45)"/>
-                            <rect x="17" y="5" width="3" height="13" fill="rgba(230,201,119,0.65)"/>
-                        </svg>
+                    <div class="card-body">
+                        <h2>Карты имущества</h2>
+                        <p class="card-desc">Реестр объектов учреждения с пространственной привязкой на интерактивных картах.</p>
+                        <span class="card-arrow">
+                            Перейти в раздел
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </span>
                     </div>
-                </div>
-                <div class="card-body">
-                    <h2>Статистика по порталу «Наш город»</h2>
-                    <p class="card-desc">Показатели работы учреждения по обращениям и сообщениям портала «Наш город».</p>
-                    <span class="card-arrow">
-                        Перейти в раздел
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                            <polyline points="12 5 19 12 12 19"/>
-                        </svg>
-                    </span>
-                </div>
-            </a>
+                </a>
 
-        </section>
+                <a class="card" href="https://depkult-timofeev-sv.github.io/Portal_Nash_gorod/" target="_blank" rel="noopener noreferrer">
+                    <div class="card-top">
+                        <span class="card-num">02</span>
+                        <div class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e6c977" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 3v18h18"/>
+                                <rect x="7" y="12" width="3" height="6" fill="rgba(230,201,119,0.25)"/>
+                                <rect x="12" y="8" width="3" height="10" fill="rgba(230,201,119,0.45)"/>
+                                <rect x="17" y="5" width="3" height="13" fill="rgba(230,201,119,0.65)"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Статистика по порталу «Наш город»</h2>
+                        <p class="card-desc">Показатели работы учреждения по обращениям и сообщениям портала «Наш город».</p>
+                        <span class="card-arrow">
+                            Перейти в раздел
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </section>
+        </div>
+
+        <!-- Низ -->
+        <div class="bottomline" aria-hidden="true">
+            <span class="line"></span>
+            <span>❄</span>
+            <span class="line"></span>
+        </div>
 
     </div>
 
