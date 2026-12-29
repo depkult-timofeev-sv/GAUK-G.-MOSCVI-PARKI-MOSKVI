@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ГАУК г. Москвы «Парки Москвы»</title>
     <style>
         /* ========== БАЗА ========== */
@@ -15,18 +15,16 @@
         html, body {
             width: 100%;
             height: 100%;
+            overflow: hidden;
         }
 
         body {
             font-family: 'Inter', 'Segoe UI', 'PT Sans', Roboto, system-ui, -apple-system, sans-serif;
             background: #06101a;
             color: #eef4f8;
-            min-height: 100vh;
+            height: 100dvh;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
             position: relative;
-            display: flex;
-            flex-direction: column;
         }
 
         /* ========== ФОН ========== */
@@ -46,7 +44,7 @@
             border-radius: 50%;
             filter: blur(90px);
             pointer-events: none;
-            z-index: 1;
+            z-index: 0;
             opacity: 0.5;
             animation: floatGlow 18s ease-in-out infinite alternate;
         }
@@ -76,7 +74,7 @@
         .grid-overlay {
             position: fixed;
             inset: 0;
-            z-index: 1;
+            z-index: 0;
             pointer-events: none;
             background-image:
                 linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
@@ -86,37 +84,11 @@
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
         }
 
-        /* Гирлянда сверху */
-        .garland {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 6px;
-            z-index: 4;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                rgba(212, 175, 55, 0.7) 15%,
-                rgba(255, 240, 180, 0.9) 30%,
-                rgba(212, 175, 55, 0.7) 45%,
-                rgba(120, 180, 255, 0.8) 60%,
-                rgba(212, 175, 55, 0.7) 75%,
-                rgba(255, 240, 180, 0.9) 88%,
-                transparent 100%);
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.55);
-            animation: garlandPulse 4s ease-in-out infinite;
-        }
-
-        @keyframes garlandPulse {
-            0%, 100% { opacity: 0.75; }
-            50%      { opacity: 1; }
-        }
-
-        /* Снежинки */
+        /* ========== СНЕЖИНКИ (ПОД КОНТЕНТОМ) ========== */
         .snow {
             position: fixed;
             inset: 0;
-            z-index: 2;
+            z-index: 1;
             pointer-events: none;
             overflow: hidden;
         }
@@ -124,10 +96,10 @@
         .flake {
             position: absolute;
             top: -10vh;
-            color: rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.16);
             user-select: none;
             animation: fall linear infinite;
-            text-shadow: 0 0 6px rgba(200, 225, 255, 0.35);
+            text-shadow: 0 0 6px rgba(200, 225, 255, 0.25);
         }
 
         @keyframes fall {
@@ -140,15 +112,16 @@
         /* ========== ОСНОВНАЯ СЕТКА НА ВЕСЬ ЭКРАН ========== */
         .page {
             position: relative;
-            z-index: 5;
+            z-index: 10;
             width: 100%;
-            min-height: 100vh;
-            padding: 22px 48px 36px;
+            height: 100dvh;
+            padding: 20px 48px 28px;
             display: grid;
             grid-template-rows: auto 1fr auto;
-            gap: 20px;
+            gap: 16px;
             max-width: 1440px;
             margin: 0 auto;
+            overflow: hidden;
         }
 
         /* ========== ВЕРХНЯЯ СТРОКА ========== */
@@ -163,8 +136,8 @@
             display: flex;
             align-items: baseline;
             gap: 14px;
-            padding: 10px 20px;
-            background: rgba(8, 22, 38, 0.55);
+            padding: 9px 20px;
+            background: rgba(8, 22, 38, 0.6);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(212, 175, 55, 0.22);
@@ -202,20 +175,20 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 36px;
-            padding: 10px 0;
+            gap: 32px;
+            min-height: 0;
         }
 
         .hero {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             text-align: center;
         }
 
         .hero .tree {
-            font-size: 34px;
+            font-size: 32px;
             line-height: 1;
             filter: drop-shadow(0 0 18px rgba(120, 200, 140, 0.5));
             animation: treeSway 5s ease-in-out infinite;
@@ -227,7 +200,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+            font-size: clamp(1.4rem, 2.9vw, 2.5rem);
             font-weight: 700;
             line-height: 1.25;
             letter-spacing: 0.005em;
@@ -252,15 +225,15 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 250px;
-            padding: 32px 34px;
+            min-height: 240px;
+            padding: 30px 34px;
             border-radius: 24px;
             text-decoration: none;
             color: #eef4f8;
             overflow: hidden;
             background:
                 radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.14), transparent 42%),
-                linear-gradient(160deg, rgba(14, 38, 62, 0.9), rgba(6, 18, 30, 0.96));
+                linear-gradient(160deg, rgba(14, 38, 62, 0.92), rgba(6, 18, 30, 0.97));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(212, 175, 55, 0.24);
@@ -313,8 +286,8 @@
         }
 
         .card-icon {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 14px;
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.38);
@@ -338,11 +311,11 @@
         .card-body {
             position: relative;
             z-index: 1;
-            margin-top: 26px;
+            margin-top: 24px;
         }
 
         .card h2 {
-            font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+            font-size: clamp(1.1rem, 1.8vw, 1.5rem);
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: 0.01em;
@@ -351,8 +324,8 @@
         }
 
         .card-desc {
-            font-size: clamp(0.85rem, 1.05vw, 0.96rem);
-            line-height: 1.55;
+            font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+            line-height: 1.5;
             color: #9ab4cc;
             max-width: 96%;
         }
@@ -361,7 +334,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 22px;
+            margin-top: 20px;
             font-size: 13px;
             font-weight: 600;
             letter-spacing: 0.04em;
@@ -404,44 +377,131 @@
             background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
         }
 
-        /* ========== АДАПТИВНОСТЬ ========== */
-        @media (max-width: 920px) {
-            .page { padding: 18px 24px 28px; gap: 16px; }
-            .cards { gap: 18px; }
-            .card { min-height: 220px; padding: 26px; }
-            .center { gap: 28px; }
-        }
-
+        /* ========== МОБИЛЬНАЯ ВЕРСИЯ БЕЗ СКРОЛЛА ========== */
         @media (max-width: 740px) {
-            .cards { grid-template-columns: 1fr; }
-            .clock .time { font-size: 18px; }
+            .page {
+                padding: 12px 14px 12px;
+                gap: 10px;
+                grid-template-rows: auto 1fr auto;
+            }
+
+            .topline {
+                justify-content: center;
+            }
+
+            .clock {
+                padding: 6px 14px;
+                gap: 10px;
+            }
+
+            .clock .date {
+                font-size: 11px;
+            }
+
+            .clock .sep {
+                height: 12px;
+            }
+
+            .clock .time {
+                font-size: 16px;
+            }
+
+            .center {
+                gap: 14px;
+                justify-content: space-between;
+                padding: 4px 0;
+            }
+
+            .hero {
+                gap: 6px;
+            }
+
+            .hero .tree {
+                font-size: 22px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.05rem, 5.2vw, 1.35rem);
+                line-height: 1.22;
+                max-width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                flex: 1;
+                align-content: stretch;
+            }
+
+            .card {
+                min-height: 0;
+                padding: 14px 16px;
+                border-radius: 16px;
+                justify-content: center;
+            }
+
+            .card-top {
+                margin-bottom: 8px;
+            }
+
+            .card-num {
+                font-size: 11px;
+            }
+
+            .card-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+            }
+
+            .card-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .card-body {
+                margin-top: 0;
+            }
+
+            .card h2 {
+                font-size: 1rem;
+                margin-bottom: 4px;
+            }
+
+            .card-desc {
+                font-size: 0.76rem;
+                line-height: 1.35;
+                max-width: 100%;
+            }
+
+            .card-arrow {
+                margin-top: 8px;
+                font-size: 11px;
+            }
+
+            .bottomline {
+                display: none;
+            }
+
+            .flake:nth-child(n+6) {
+                display: none;
+            }
+
+            .flake {
+                font-size: 1.3rem !important;
+                color: rgba(255, 255, 255, 0.12);
+            }
         }
 
-        @media (max-width: 520px) {
-            .page { padding: 14px 14px 22px; gap: 14px; }
-            .topline { justify-content: flex-start; }
-            .clock { padding: 8px 14px; gap: 10px; }
-            .clock .date { font-size: 11px; }
-            .clock .time { font-size: 17px; }
-            .hero .tree { font-size: 26px; }
-            .hero h1 { font-size: 1.25rem; }
-            .card { min-height: 190px; padding: 22px; border-radius: 18px; }
-            .card-icon { width: 42px; height: 42px; border-radius: 12px; }
-            .card-icon svg { width: 20px; height: 20px; }
-            .card-body { margin-top: 20px; }
-            .card h2 { font-size: 1.08rem; }
-            .card-desc { font-size: 0.82rem; max-width: 100%; }
-            .flake { font-size: 2rem !important; }
-            .bottomline .line { width: 60px; }
-        }
-
-        @media (max-height: 700px) {
-            .page { padding-top: 14px; padding-bottom: 18px; gap: 12px; }
-            .center { gap: 22px; }
-            .card { min-height: 190px; padding: 22px 26px; }
-            .card-body { margin-top: 16px; }
-            .hero h1 { font-size: clamp(1.2rem, 2.3vw, 1.8rem); }
-            .hero .tree { font-size: 26px; }
+        /* Ландшафтные телефоны / низкие экраны */
+        @media (max-height: 600px) and (min-width: 741px) {
+            .page { padding-top: 10px; padding-bottom: 12px; gap: 10px; }
+            .center { gap: 16px; }
+            .hero .tree { font-size: 22px; }
+            .hero h1 { font-size: 1.3rem; }
+            .card { min-height: 170px; padding: 18px 22px; }
+            .card-body { margin-top: 10px; }
+            .card-arrow { margin-top: 10px; }
         }
     </style>
 </head>
@@ -453,27 +513,22 @@
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
 
-    <!-- Гирлянда -->
-    <div class="garland" aria-hidden="true"></div>
-
-    <!-- Снежинки -->
+    <!-- Снежинки (под контентом) -->
     <div class="snow" aria-hidden="true">
-        <span class="flake" style="left: 4%;  font-size: 2.2rem; animation-duration: 22s; animation-delay: 0s;">❄</span>
-        <span class="flake" style="left: 16%; font-size: 1.4rem; animation-duration: 28s; animation-delay: 4s;">❄</span>
-        <span class="flake" style="left: 29%; font-size: 1.8rem; animation-duration: 25s; animation-delay: 8s;">❄</span>
-        <span class="flake" style="left: 44%; font-size: 1.2rem; animation-duration: 32s; animation-delay: 2s;">❄</span>
-        <span class="flake" style="left: 58%; font-size: 2rem;   animation-duration: 26s; animation-delay: 12s;">❄</span>
-        <span class="flake" style="left: 71%; font-size: 1.5rem; animation-duration: 30s; animation-delay: 6s;">❄</span>
-        <span class="flake" style="left: 83%; font-size: 1.7rem; animation-duration: 24s; animation-delay: 10s;">❄</span>
-        <span class="flake" style="left: 93%; font-size: 1.3rem; animation-duration: 27s; animation-delay: 1s;">❄</span>
-        <span class="flake" style="left: 37%; font-size: 1.1rem; animation-duration: 34s; animation-delay: 15s;">❄</span>
-        <span class="flake" style="left: 65%; font-size: 1.6rem; animation-duration: 29s; animation-delay: 18s;">❄</span>
+        <span class="flake" style="left: 4%;  font-size: 2rem; animation-duration: 22s; animation-delay: 0s;">❄</span>
+        <span class="flake" style="left: 16%; font-size: 1.3rem; animation-duration: 28s; animation-delay: 4s;">❄</span>
+        <span class="flake" style="left: 29%; font-size: 1.7rem; animation-duration: 25s; animation-delay: 8s;">❄</span>
+        <span class="flake" style="left: 44%; font-size: 1.1rem; animation-duration: 32s; animation-delay: 2s;">❄</span>
+        <span class="flake" style="left: 58%; font-size: 1.9rem; animation-duration: 26s; animation-delay: 12s;">❄</span>
+        <span class="flake" style="left: 71%; font-size: 1.4rem; animation-duration: 30s; animation-delay: 6s;">❄</span>
+        <span class="flake" style="left: 83%; font-size: 1.6rem; animation-duration: 24s; animation-delay: 10s;">❄</span>
+        <span class="flake" style="left: 93%; font-size: 1.2rem; animation-duration: 27s; animation-delay: 1s;">❄</span>
     </div>
 
     <!-- Контент -->
     <div class="page">
 
-        <!-- Верхняя строка: только часы справа -->
+        <!-- Верхняя строка: только часы -->
         <div class="topline">
             <div class="clock">
                 <span class="date" id="date">—</span>
