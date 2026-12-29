@@ -19,8 +19,8 @@
 
         body {
             font-family: 'Inter', 'Segoe UI', 'PT Sans', Roboto, system-ui, -apple-system, sans-serif;
-            background: #06120f;
-            color: #eef4f1;
+            background: #06101a;
+            color: #eef4f8;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -30,16 +30,16 @@
             position: relative;
         }
 
-        /* ========== ФОН ========== */
+        /* ========== ЗИМНИЙ ФОН ========== */
         .bg {
             position: fixed;
             inset: 0;
             z-index: 0;
             background:
-                radial-gradient(ellipse 70% 55% at 15% 0%, rgba(34, 120, 88, 0.38), transparent 70%),
-                radial-gradient(ellipse 55% 50% at 85% 100%, rgba(20, 78, 96, 0.35), transparent 65%),
-                radial-gradient(ellipse 45% 40% at 50% 50%, rgba(212, 175, 55, 0.06), transparent 70%),
-                linear-gradient(160deg, #071a15 0%, #06120f 55%, #040b09 100%);
+                radial-gradient(ellipse 70% 55% at 15% 0%, rgba(30, 90, 150, 0.5), transparent 70%),
+                radial-gradient(ellipse 55% 50% at 85% 100%, rgba(20, 60, 110, 0.45), transparent 65%),
+                radial-gradient(ellipse 45% 40% at 50% 50%, rgba(212, 175, 55, 0.05), transparent 70%),
+                linear-gradient(160deg, #0a1b30 0%, #06101a 55%, #040a12 100%);
         }
 
         /* Мягкие световые пятна */
@@ -49,14 +49,14 @@
             filter: blur(90px);
             pointer-events: none;
             z-index: 1;
-            opacity: 0.55;
+            opacity: 0.5;
             animation: floatGlow 18s ease-in-out infinite alternate;
         }
 
         .glow-1 {
             width: 420px;
             height: 420px;
-            background: rgba(212, 175, 55, 0.16);
+            background: rgba(212, 175, 55, 0.14);
             top: -140px;
             left: -100px;
         }
@@ -64,7 +64,7 @@
         .glow-2 {
             width: 520px;
             height: 520px;
-            background: rgba(38, 150, 110, 0.18);
+            background: rgba(40, 110, 180, 0.2);
             bottom: -180px;
             right: -120px;
             animation-delay: -6s;
@@ -89,6 +89,31 @@
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
         }
 
+        /* Снежинки */
+        .snow {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flake {
+            position: absolute;
+            top: -10vh;
+            color: rgba(255, 255, 255, 0.22);
+            user-select: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(200, 225, 255, 0.35);
+        }
+
+        @keyframes fall {
+            0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(110vh) translateX(48px) rotate(360deg); opacity: 0; }
+        }
+
         /* ========== КОНТЕЙНЕР ========== */
         .page {
             position: relative;
@@ -108,10 +133,10 @@
             justify-content: space-between;
             gap: 24px;
             padding: 16px 26px;
-            background: rgba(9, 26, 22, 0.62);
+            background: rgba(8, 22, 38, 0.66);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(212, 175, 55, 0.22);
+            border: 1px solid rgba(212, 175, 55, 0.26);
             border-radius: 18px;
             box-shadow:
                 0 12px 40px rgba(0, 0, 0, 0.45),
@@ -130,12 +155,12 @@
             height: 52px;
             flex: 0 0 52px;
             border-radius: 14px;
-            background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.04));
-            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.04));
+            border: 1px solid rgba(212, 175, 55, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
         }
 
         .brand-mark svg {
@@ -166,7 +191,7 @@
 
         .clock .date {
             font-size: 13px;
-            color: #93b3a5;
+            color: #9db6cc;
             letter-spacing: 0.04em;
             white-space: nowrap;
         }
@@ -177,7 +202,7 @@
             color: #f2dc9b;
             letter-spacing: 0.06em;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 18px rgba(242, 220, 155, 0.35);
+            text-shadow: 0 0 18px rgba(242, 220, 155, 0.4);
             line-height: 1.2;
         }
 
@@ -185,19 +210,6 @@
         .hero {
             text-align: center;
             padding: 8px 12px 0;
-        }
-
-        .hero .eyebrow {
-            display: inline-block;
-            font-size: 11px;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: #c9a96e;
-            padding: 6px 16px;
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 999px;
-            background: rgba(212, 175, 55, 0.06);
-            margin-bottom: 18px;
         }
 
         .hero h1 {
@@ -229,17 +241,17 @@
             padding: 30px 32px;
             border-radius: 22px;
             text-decoration: none;
-            color: #eef4f1;
+            color: #eef4f8;
             overflow: hidden;
             background:
-                radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.12), transparent 42%),
-                linear-gradient(160deg, rgba(16, 42, 35, 0.86), rgba(7, 20, 17, 0.94));
+                radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.14), transparent 42%),
+                linear-gradient(160deg, rgba(14, 38, 62, 0.88), rgba(6, 18, 30, 0.95));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.24);
             box-shadow:
                 0 18px 44px rgba(0, 0, 0, 0.5),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
             transition:
                 transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.35s,
@@ -250,7 +262,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%);
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 60%);
             opacity: 0;
             transition: opacity 0.45s;
             pointer-events: none;
@@ -258,10 +270,10 @@
 
         .card:hover {
             transform: translateY(-6px);
-            border-color: rgba(242, 220, 155, 0.65);
+            border-color: rgba(242, 220, 155, 0.7);
             box-shadow:
                 0 26px 56px rgba(0, 0, 0, 0.62),
-                0 0 42px rgba(212, 175, 55, 0.14);
+                0 0 42px rgba(212, 175, 55, 0.16);
         }
 
         .card:hover::before {
@@ -290,7 +302,7 @@
             height: 50px;
             border-radius: 14px;
             background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.38);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -300,7 +312,7 @@
         .card:hover .card-icon {
             transform: scale(1.08) rotate(8deg);
             background: rgba(212, 175, 55, 0.2);
-            box-shadow: 0 0 26px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.38);
         }
 
         .card-icon svg {
@@ -326,7 +338,7 @@
         .card-desc {
             font-size: clamp(0.85rem, 1.1vw, 0.96rem);
             line-height: 1.55;
-            color: #9fbcae;
+            color: #9ab4cc;
             max-width: 96%;
         }
 
@@ -358,15 +370,6 @@
             transform: translateX(2px);
         }
 
-        /* ========== ПОДВАЛ ========== */
-        .footer {
-            text-align: center;
-            font-size: 12px;
-            letter-spacing: 0.06em;
-            color: #6f8f80;
-            padding-top: 6px;
-        }
-
         /* ========== АДАПТИВНОСТЬ ========== */
         @media (max-width: 920px) {
             .page { padding: 28px 22px 36px; gap: 28px; }
@@ -396,7 +399,6 @@
             .brand-text .name { font-size: 15px; }
             .clock .date { font-size: 12px; }
             .clock .time { font-size: 20px; }
-            .hero .eyebrow { font-size: 10px; padding: 5px 13px; margin-bottom: 14px; }
             .hero h1 { font-size: 1.3rem; }
             .card { min-height: 200px; padding: 22px; border-radius: 18px; }
             .card-icon { width: 42px; height: 42px; border-radius: 12px; }
@@ -404,6 +406,7 @@
             .card-body { margin-top: 22px; }
             .card h2 { font-size: 1.08rem; }
             .card-desc { font-size: 0.82rem; max-width: 100%; }
+            .flake { font-size: 2rem !important; }
         }
 
         @media (max-height: 640px) {
@@ -411,7 +414,6 @@
             .card { min-height: 190px; padding: 22px 26px; }
             .card-body { margin-top: 18px; }
             .hero h1 { font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
-            .hero .eyebrow { margin-bottom: 12px; }
         }
     </style>
 </head>
@@ -422,6 +424,20 @@
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
+
+    <!-- Снежинки -->
+    <div class="snow" aria-hidden="true">
+        <span class="flake" style="left: 4%;  font-size: 2.2rem; animation-duration: 22s; animation-delay: 0s;">❄</span>
+        <span class="flake" style="left: 16%; font-size: 1.4rem; animation-duration: 28s; animation-delay: 4s;">❄</span>
+        <span class="flake" style="left: 29%; font-size: 1.8rem; animation-duration: 25s; animation-delay: 8s;">❄</span>
+        <span class="flake" style="left: 44%; font-size: 1.2rem; animation-duration: 32s; animation-delay: 2s;">❄</span>
+        <span class="flake" style="left: 58%; font-size: 2rem;   animation-duration: 26s; animation-delay: 12s;">❄</span>
+        <span class="flake" style="left: 71%; font-size: 1.5rem; animation-duration: 30s; animation-delay: 6s;">❄</span>
+        <span class="flake" style="left: 83%; font-size: 1.7rem; animation-duration: 24s; animation-delay: 10s;">❄</span>
+        <span class="flake" style="left: 93%; font-size: 1.3rem; animation-duration: 27s; animation-delay: 1s;">❄</span>
+        <span class="flake" style="left: 37%; font-size: 1.1rem; animation-duration: 34s; animation-delay: 15s;">❄</span>
+        <span class="flake" style="left: 65%; font-size: 1.6rem; animation-duration: 29s; animation-delay: 18s;">❄</span>
+    </div>
 
     <!-- Контент -->
     <div class="page">
@@ -449,7 +465,6 @@
 
         <!-- Герой -->
         <section class="hero">
-            <div class="eyebrow">Официальный портал учреждения</div>
             <h1>Государственное автономное учреждение культуры города Москвы «Парки Москвы»</h1>
         </section>
 
@@ -506,10 +521,6 @@
             </a>
 
         </section>
-
-        <footer class="footer">
-            ГАУК г. Москвы «Парки Москвы» · Информационные сервисы
-        </footer>
 
     </div>
 
