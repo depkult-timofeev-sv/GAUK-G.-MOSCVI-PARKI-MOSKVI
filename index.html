@@ -20,55 +20,55 @@
 
         body {
             font-family: 'Inter', 'Segoe UI', 'PT Sans', Roboto, system-ui, -apple-system, sans-serif;
-            background: #eaf3fb;
-            color: #17324d;
+            background: #0b1a2e;
+            color: #eaf2fb;
             height: 100dvh;
             -webkit-font-smoothing: antialiased;
             position: relative;
         }
 
-        /* ========== СВЕТЛЫЙ ЗИМНИЙ ФОН ========== */
+        /* ========== ФОН ========== */
         .bg {
             position: fixed;
             inset: 0;
             z-index: 0;
             background:
-                radial-gradient(ellipse 75% 60% at 15% 0%, rgba(255, 255, 255, 0.95), transparent 70%),
-                radial-gradient(ellipse 60% 55% at 85% 100%, rgba(190, 220, 250, 0.85), transparent 65%),
-                radial-gradient(ellipse 50% 45% at 50% 45%, rgba(212, 175, 55, 0.10), transparent 70%),
-                linear-gradient(160deg, #f7fbff 0%, #dcebfa 55%, #c7def5 100%);
+                radial-gradient(ellipse 70% 55% at 15% 0%, rgba(64, 120, 190, 0.55), transparent 70%),
+                radial-gradient(ellipse 60% 50% at 85% 100%, rgba(212, 175, 55, 0.18), transparent 65%),
+                radial-gradient(ellipse 50% 45% at 50% 45%, rgba(30, 70, 120, 0.45), transparent 70%),
+                linear-gradient(160deg, #0a1628 0%, #102a47 55%, #0b1c33 100%);
         }
 
         .glow {
             position: fixed;
             border-radius: 50%;
-            filter: blur(90px);
+            filter: blur(110px);
             pointer-events: none;
             z-index: 0;
             opacity: 0.55;
-            animation: floatGlow 18s ease-in-out infinite alternate;
+            animation: floatGlow 20s ease-in-out infinite alternate;
         }
 
         .glow-1 {
-            width: 420px;
-            height: 420px;
-            background: rgba(255, 255, 255, 0.9);
-            top: -140px;
-            left: -100px;
+            width: 520px;
+            height: 520px;
+            background: rgba(70, 130, 200, 0.45);
+            top: -180px;
+            left: -140px;
         }
 
         .glow-2 {
-            width: 520px;
-            height: 520px;
-            background: rgba(212, 175, 55, 0.18);
-            bottom: -180px;
-            right: -120px;
-            animation-delay: -6s;
+            width: 620px;
+            height: 620px;
+            background: rgba(212, 175, 55, 0.16);
+            bottom: -220px;
+            right: -160px;
+            animation-delay: -8s;
         }
 
         @keyframes floatGlow {
             0%   { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 24px) scale(1.08); }
+            100% { transform: translate(40px, 30px) scale(1.08); }
         }
 
         .grid-overlay {
@@ -77,14 +77,14 @@
             z-index: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(rgba(23, 50, 77, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(23, 50, 77, 0.04) 1px, transparent 1px);
-            background-size: 64px 64px;
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 72px 72px;
             mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
             -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 90%);
         }
 
-        /* ========== СНЕЖИНКИ (ТОЛЬКО ДЕСКТОП, ПОД КОНТЕНТОМ) ========== */
+        /* ========== СНЕЖИНКИ ========== */
         .snow {
             position: fixed;
             inset: 0;
@@ -96,26 +96,26 @@
         .flake {
             position: absolute;
             top: -10vh;
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(220, 235, 255, 0.55);
             user-select: none;
             animation: fall linear infinite;
-            text-shadow: 0 0 4px rgba(120, 160, 200, 0.35);
+            text-shadow: 0 0 8px rgba(120, 170, 230, 0.35);
         }
 
         @keyframes fall {
             0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { transform: translateY(110vh) translateX(48px) rotate(360deg); opacity: 0; }
+            10%  { opacity: 0.8; }
+            90%  { opacity: 0.8; }
+            100% { transform: translateY(110vh) translateX(56px) rotate(360deg); opacity: 0; }
         }
 
-        /* ========== ОСНОВНАЯ СЕТКА НА ВЕСЬ ЭКРАН ========== */
+        /* ========== ОСНОВНАЯ СЕТКА ========== */
         .page {
             position: relative;
             z-index: 10;
             width: 100%;
             height: 100dvh;
-            padding: 20px 48px 28px;
+            padding: 22px 48px 30px;
             display: grid;
             grid-template-rows: auto 1fr auto;
             gap: 16px;
@@ -136,18 +136,20 @@
             display: flex;
             align-items: baseline;
             gap: 14px;
-            padding: 9px 20px;
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 10px 22px;
+            background: rgba(12, 30, 52, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.38);
             border-radius: 999px;
-            box-shadow: 0 8px 26px rgba(60, 90, 120, 0.15);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         .clock .date {
             font-size: 13px;
-            color: #4a6b88;
+            color: #9db6d0;
             letter-spacing: 0.04em;
             white-space: nowrap;
         }
@@ -155,17 +157,18 @@
         .clock .sep {
             width: 1px;
             height: 16px;
-            background: rgba(180, 140, 40, 0.4);
+            background: rgba(212, 175, 55, 0.45);
             align-self: center;
         }
 
         .clock .time {
             font-size: 20px;
             font-weight: 700;
-            color: #9a7410;
-            letter-spacing: 0.06em;
+            color: #e6c15a;
+            letter-spacing: 0.07em;
             font-variant-numeric: tabular-nums;
             line-height: 1;
+            text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
         }
 
         /* ========== ЦЕНТРАЛЬНАЯ ЧАСТЬ ========== */
@@ -174,25 +177,38 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 32px;
+            gap: 34px;
             min-height: 0;
         }
 
         .hero {
             text-align: center;
-        }
-
-        .hero h1 {
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: 0.005em;
-            color: #14335a;
             max-width: 980px;
         }
 
+        .hero::before {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 3px;
+            margin: 0 auto 22px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.55rem, 3.1vw, 2.65rem);
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: 0.004em;
+            color: #f0f6ff;
+            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+        }
+
         .hero h1 span {
-            color: #9a7410;
+            color: #e6c15a;
+            text-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
         }
 
         /* ========== КАРТОЧКИ ========== */
@@ -209,37 +225,55 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 240px;
-            padding: 30px 34px;
-            border-radius: 24px;
+            min-height: 248px;
+            padding: 32px 36px;
+            border-radius: 26px;
             text-decoration: none;
-            color: #17324d;
+            color: #eaf2fb;
             overflow: hidden;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 16px 40px rgba(50, 90, 130, 0.14);
+            background: linear-gradient(145deg, rgba(22, 48, 82, 0.72), rgba(10, 26, 46, 0.62));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow:
+                0 18px 46px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition:
-                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.35s,
-                box-shadow 0.4s;
+                box-shadow 0.45s;
         }
 
         .card::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 60%);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(70, 130, 200, 0.18), transparent 55%);
             opacity: 0;
-            transition: opacity 0.45s;
+            transition: opacity 0.5s;
             pointer-events: none;
         }
 
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+            opacity: 0.55;
+        }
+
         .card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(180, 140, 40, 0.8);
-            box-shadow: 0 24px 52px rgba(50, 90, 130, 0.22);
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(212, 175, 55, 0.75);
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(212, 175, 55, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
         .card:hover::before {
@@ -258,27 +292,28 @@
         .card-num {
             font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.22em;
-            color: #a07c16;
+            letter-spacing: 0.24em;
+            color: #d4af37;
             font-variant-numeric: tabular-nums;
+            opacity: 0.9;
         }
 
         .card-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(180, 140, 40, 0.45);
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.38);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.35s, background 0.35s, box-shadow 0.35s;
+            transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
         }
 
         .card:hover .card-icon {
             transform: scale(1.08) rotate(8deg);
-            background: rgba(212, 175, 55, 0.24);
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+            background: rgba(212, 175, 55, 0.22);
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.35);
         }
 
         .card-icon svg {
@@ -289,22 +324,22 @@
         .card-body {
             position: relative;
             z-index: 1;
-            margin-top: 24px;
+            margin-top: 26px;
         }
 
         .card h2 {
-            font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+            font-size: clamp(1.12rem, 1.85vw, 1.55rem);
             font-weight: 700;
-            line-height: 1.3;
+            line-height: 1.28;
             letter-spacing: 0.01em;
-            color: #14335a;
+            color: #ffffff;
             margin-bottom: 10px;
         }
 
         .card-desc {
             font-size: clamp(0.82rem, 1.05vw, 0.96rem);
-            line-height: 1.5;
-            color: #4a6b88;
+            line-height: 1.55;
+            color: #a9c2db;
             max-width: 96%;
         }
 
@@ -312,17 +347,17 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.04em;
-            color: #9a7410;
+            letter-spacing: 0.05em;
+            color: #e6c15a;
             opacity: 0.9;
             transition: gap 0.3s, opacity 0.3s;
         }
 
         .card:hover .card-arrow {
-            gap: 13px;
+            gap: 14px;
             opacity: 1;
         }
 
@@ -336,26 +371,26 @@
             transform: translateX(2px);
         }
 
-        /* ========== НИЖНЯЯ ДЕКОРАТИВНАЯ ЛИНИЯ ========== */
+        /* ========== НИЖНЯЯ ЛИНИЯ ========== */
         .bottomline {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 14px;
-            color: #6f8f80;
+            color: #8aa6c0;
             font-size: 11px;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
-            opacity: 0.8;
+            opacity: 0.75;
         }
 
         .bottomline .line {
             width: 120px;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
         }
 
-        /* ========== МОБИЛЬНАЯ ВЕРСИЯ БЕЗ СКРОЛЛА ========== */
+        /* ========== МОБИЛЬНАЯ ВЕРСИЯ ========== */
         @media (max-width: 740px) {
             .snow {
                 display: none;
@@ -364,7 +399,6 @@
             .page {
                 padding: 12px 14px 12px;
                 gap: 10px;
-                grid-template-rows: auto 1fr auto;
             }
 
             .topline {
@@ -372,7 +406,7 @@
             }
 
             .clock {
-                padding: 6px 14px;
+                padding: 7px 15px;
                 gap: 10px;
             }
 
@@ -394,10 +428,14 @@
                 padding: 4px 0;
             }
 
+            .hero::before {
+                width: 44px;
+                margin-bottom: 12px;
+            }
+
             .hero h1 {
                 font-size: clamp(1.05rem, 5.2vw, 1.35rem);
                 line-height: 1.22;
-                max-width: 100%;
             }
 
             .cards {
@@ -458,11 +496,11 @@
             }
         }
 
-        /* Ландшафтные телефоны / низкие экраны */
         @media (max-height: 600px) and (min-width: 741px) {
             .page { padding-top: 10px; padding-bottom: 12px; gap: 10px; }
             .center { gap: 16px; }
             .hero h1 { font-size: 1.3rem; }
+            .hero::before { margin-bottom: 10px; }
             .card { min-height: 170px; padding: 18px 22px; }
             .card-body { margin-top: 10px; }
             .card-arrow { margin-top: 10px; }
@@ -477,7 +515,7 @@
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
 
-    <!-- Снежинки (только десктоп, под контентом) -->
+    <!-- Снежинки -->
     <div class="snow" aria-hidden="true">
         <span class="flake" style="left: 4%;  font-size: 2rem; animation-duration: 22s; animation-delay: 0s;">❄</span>
         <span class="flake" style="left: 16%; font-size: 1.3rem; animation-duration: 28s; animation-delay: 4s;">❄</span>
@@ -492,7 +530,6 @@
     <!-- Контент -->
     <div class="page">
 
-        <!-- Верхняя строка: только часы -->
         <div class="topline">
             <div class="clock">
                 <span class="date" id="date">—</span>
@@ -501,7 +538,6 @@
             </div>
         </div>
 
-        <!-- Центр -->
         <div class="center">
             <section class="hero">
                 <h1>Государственное автономное учреждение культуры города Москвы <span>«Парки Москвы»</span></h1>
@@ -512,7 +548,7 @@
                     <div class="card-top">
                         <span class="card-num">01</span>
                         <div class="card-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#b08a1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
                                 <line x1="8" y1="2" x2="8" y2="18"/>
                                 <line x1="16" y1="6" x2="16" y2="22"/>
@@ -536,11 +572,11 @@
                     <div class="card-top">
                         <span class="card-num">02</span>
                         <div class="card-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#b08a1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M3 3v18h18"/>
-                                <rect x="7" y="12" width="3" height="6" fill="rgba(176,138,30,0.25)"/>
-                                <rect x="12" y="8" width="3" height="10" fill="rgba(176,138,30,0.45)"/>
-                                <rect x="17" y="5" width="3" height="13" fill="rgba(176,138,30,0.65)"/>
+                                <rect x="7" y="12" width="3" height="6" fill="rgba(212,175,55,0.25)"/>
+                                <rect x="12" y="8" width="3" height="10" fill="rgba(212,175,55,0.45)"/>
+                                <rect x="17" y="5" width="3" height="13" fill="rgba(212,175,55,0.65)"/>
                             </svg>
                         </div>
                     </div>
@@ -559,7 +595,6 @@
             </section>
         </div>
 
-        <!-- Низ -->
         <div class="bottomline" aria-hidden="true">
             <span class="line"></span>
             <span>❄</span>
