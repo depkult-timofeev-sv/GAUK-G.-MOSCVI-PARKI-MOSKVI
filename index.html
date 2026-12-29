@@ -155,33 +155,8 @@
         .topline {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             gap: 20px;
-        }
-
-        .topline-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 12px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #c9a96e;
-            font-weight: 600;
-        }
-
-        .topline-left .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #e6c977;
-            box-shadow: 0 0 10px rgba(230, 201, 119, 0.8);
-            animation: blink 2.4s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 0.5; }
-            50%      { opacity: 1; }
         }
 
         .clock {
@@ -439,13 +414,12 @@
 
         @media (max-width: 740px) {
             .cards { grid-template-columns: 1fr; }
-            .topline { flex-wrap: wrap; }
             .clock .time { font-size: 18px; }
         }
 
         @media (max-width: 520px) {
             .page { padding: 14px 14px 22px; gap: 14px; }
-            .topline { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .topline { justify-content: flex-start; }
             .clock { padding: 8px 14px; gap: 10px; }
             .clock .date { font-size: 11px; }
             .clock .time { font-size: 17px; }
@@ -499,12 +473,8 @@
     <!-- Контент -->
     <div class="page">
 
-        <!-- Верхняя строка -->
+        <!-- Верхняя строка: только часы справа -->
         <div class="topline">
-            <div class="topline-left">
-                <span class="dot" aria-hidden="true"></span>
-                <span>Зимний сезон · 2026</span>
-            </div>
             <div class="clock">
                 <span class="date" id="date">—</span>
                 <span class="sep" aria-hidden="true"></span>
